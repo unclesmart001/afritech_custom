@@ -1,40 +1,17 @@
-### Afritech Custom
+# Afritech Custom (`afritech_custom`)
 
-General Business
+Custom Frappe v16 / ERPNext application built for used-spares recovery, progressive assembly dismantling, and Kenyan tax-compliant wholesale/retail operations.
 
-### Installation
+## Core Capabilities
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- **Progressive Assembly Dismantling (`Assembly Dismantling Register`):** Tracks the partial or full teardown of imported parent assemblies (e.g., `TUBE-ASSY-001`) into recovered spare parts, mandatory-reason scrap, and residual open assemblies.
+- **Automated Inventory & Valuation (`Repack` Stock Entries):** Generates ERPNext `Repack` Stock Entries on submission to preserve batch traceability and cost allocation across recovered components.
+- **Flexible Customer-Specific Pricing:** Supports dynamic pricing tiers and customer-specific overrides alongside standard ERPNext Price Lists.
+- **Kenyan Tax & eTIMS Alignment:** Structured to integrate cleanly with VAT, VAT withholding, withholding tax, and eTIMS compliance workflows.
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch Main
-bench install-app afritech_custom
-```
-
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+## Local Development & Testing
 
 ```bash
-cd apps/afritech_custom
-pre-commit install
-```
+# Run unit tests
+bench --site afritech.local run-tests --app afritech_custom
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
-### CI
-
-This app can use GitHub Actions for CI. The following workflows are configured:
-
-- CI: Installs this app and runs unit tests on every push to `develop` branch.
-- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
-
-
-### License
-
-mit
